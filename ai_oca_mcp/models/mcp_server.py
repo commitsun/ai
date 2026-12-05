@@ -28,6 +28,12 @@ class McpServer(models.Model):
         groups="base.group_system",
     )
     key_ids = fields.One2many("mcp.server.key", "server_id", string="Access Keys")
+    instructions = fields.Text(
+        help="Sent to the AI client when it connects, as the instructions of the "
+        "MCP server: how and when to use the tools of this server. Clients "
+        "usually add them to the context of every conversation, so keep them "
+        "short.",
+    )
 
     _sql_constraints = [
         ("key_uniq", "unique(key)", "The key must be unique"),
@@ -38,3 +44,12 @@ class McpServer(models.Model):
         base_url = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
         for record in self:
             record.url = f"{base_url}/mcp/{record.key}"
+
+    def _get_instructions(self):
+        """Text sent as ``instructions`` in the answer to ``initialize``.
+
+        Empty means that the answer carries no instructions. Modules can
+        extend it, for example to explain the tools they add to the server.
+        """
+        self.ensure_one()
+        return (self.instructions or "").strip()

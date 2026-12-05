@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>Ai Oca Mcp</title>
+<title>README.rst</title>
 <style type="text/css">
 
 /*
@@ -385,16 +385,17 @@ by this module. An extension could be required.</p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
 <li><a class="reference internal" href="#usage" id="toc-entry-1">Usage</a><ul>
-<li><a class="reference internal" href="#connecting-from-n8n" id="toc-entry-2">Connecting from n8n</a></li>
-<li><a class="reference internal" href="#tool-limitations" id="toc-entry-3">Tool limitations</a></li>
-<li><a class="reference internal" href="#security" id="toc-entry-4">Security</a></li>
+<li><a class="reference internal" href="#instructions" id="toc-entry-2">Instructions</a></li>
+<li><a class="reference internal" href="#connecting-from-n8n" id="toc-entry-3">Connecting from n8n</a></li>
+<li><a class="reference internal" href="#tool-limitations" id="toc-entry-4">Tool limitations</a></li>
+<li><a class="reference internal" href="#security" id="toc-entry-5">Security</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#bug-tracker" id="toc-entry-5">Bug Tracker</a></li>
-<li><a class="reference internal" href="#credits" id="toc-entry-6">Credits</a><ul>
-<li><a class="reference internal" href="#authors" id="toc-entry-7">Authors</a></li>
-<li><a class="reference internal" href="#contributors" id="toc-entry-8">Contributors</a></li>
-<li><a class="reference internal" href="#maintainers" id="toc-entry-9">Maintainers</a></li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-6">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-7">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-8">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-9">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-10">Maintainers</a></li>
 </ul>
 </li>
 </ul>
@@ -410,8 +411,16 @@ expose</li>
 only shown once</li>
 <li>Use the provided URL and the generated key to configure your AI client</li>
 </ul>
+<div class="section" id="instructions">
+<h3><a class="toc-backref" href="#toc-entry-2">Instructions</a></h3>
+<p>Write in the <strong>Instructions</strong> tab of the server how and when the client
+should use its tools. They are sent to the client in the answer to
+<tt class="docutils literal">initialize</tt>, and most clients add them to the context of every
+conversation, so keep them short. Modules can extend
+<tt class="docutils literal">mcp.server._get_instructions()</tt> to add their own.</p>
+</div>
 <div class="section" id="connecting-from-n8n">
-<h3><a class="toc-backref" href="#toc-entry-2">Connecting from n8n</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-3">Connecting from n8n</a></h3>
 <p>Use the MCP node with:</p>
 <ul class="simple">
 <li><strong>URL</strong>: the value shown in the <tt class="docutils literal">URL</tt> field</li>
@@ -420,19 +429,19 @@ only shown once</li>
 </ul>
 </div>
 <div class="section" id="tool-limitations">
-<h3><a class="toc-backref" href="#toc-entry-3">Tool limitations</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-4">Tool limitations</a></h3>
 <p>Only tools of kind <tt class="docutils literal">generic</tt> are supported. Tools requiring a record
 context (<tt class="docutils literal">generic_model</tt>, <tt class="docutils literal">record</tt>) cannot be used via MCP.</p>
 </div>
 <div class="section" id="security">
-<h3><a class="toc-backref" href="#toc-entry-4">Security</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-5">Security</a></h3>
 <p>Each client should have its own API key. Keys can be expired
 individually from the server form or from <tt class="docutils literal">AI &gt; MCP Server Log</tt> to
 audit all calls.</p>
 </div>
 </div>
 <div class="section" id="bug-tracker">
-<h2><a class="toc-backref" href="#toc-entry-5">Bug Tracker</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-6">Bug Tracker</a></h2>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/ai/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
@@ -440,15 +449,15 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
-<h2><a class="toc-backref" href="#toc-entry-6">Credits</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-7">Credits</a></h2>
 <div class="section" id="authors">
-<h3><a class="toc-backref" href="#toc-entry-7">Authors</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-8">Authors</a></h3>
 <ul class="simple">
 <li>Dixmit</li>
 </ul>
 </div>
 <div class="section" id="contributors">
-<h3><a class="toc-backref" href="#toc-entry-8">Contributors</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-9">Contributors</a></h3>
 <ul class="simple">
 <li><a class="reference external" href="https://www.dixmit.com">Dixmit</a><ul>
 <li>Enric Tobella</li>
@@ -457,7 +466,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 </ul>
 </div>
 <div class="section" id="maintainers">
-<h3><a class="toc-backref" href="#toc-entry-9">Maintainers</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-10">Maintainers</a></h3>
 <p>This module is maintained by the OCA.</p>
 <a class="reference external image-reference" href="https://odoo-community.org">
 <img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />

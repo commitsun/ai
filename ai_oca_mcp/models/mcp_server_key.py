@@ -55,6 +55,18 @@ class McpServerKey(models.Model):
         )
         return (key.id, key.expiration_date) if key else (False, False)
 
+    def _initialize(self, payload):
+        """Answer to the MCP ``initialize`` request."""
+        result = {
+            "protocolVersion": "2025-03-26",
+            "capabilities": {"tools": {"listChanged": True}},
+            "serverInfo": {"name": "odoo-mcp", "version": "0.1.0"},
+        }
+        instructions = self.server_id._get_instructions()
+        if instructions:
+            result["instructions"] = instructions
+        return {"jsonrpc": "2.0", "id": payload.get("id"), "result": result}
+
     def _tools_list(self, payload):
         tools = self.server_id.tool_ids
         result = []

@@ -1,0 +1,38 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ai_oca_mcp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: ai_oca_mcp
+#: model:ir.model.fields,field_description:ai_oca_mcp.field_mcp_server__instructions
+#: model_terms:ir.ui.view,arch_db:ai_oca_mcp.mcp_server_form_view
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: ai_oca_mcp
+#: model_terms:ir.ui.view,arch_db:ai_oca_mcp.mcp_server_form_view
+msgid "How and when the AI client should use the tools of this server..."
+msgstr "Cómo y cuándo debe usar el cliente de IA las herramientas de este servidor..."
+
+#. module: ai_oca_mcp
+#: model:ir.model.fields,help:ai_oca_mcp.field_mcp_server__instructions
+msgid ""
+"Sent to the AI client when it connects, as the instructions of the MCP "
+"server: how and when to use the tools of this server. Clients usually add "
+"them to the context of every conversation, so keep them short."
+msgstr ""
+"Se envían al cliente de IA cuando se conecta, como instrucciones del "
+"servidor MCP: cómo y cuándo usar las herramientas de este servidor. Los "
+"clientes suelen añadirlas al contexto de cada conversación, así que conviene "
+"que sean breves."

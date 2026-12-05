@@ -44,17 +44,7 @@ class McpController(http.Controller):
         server = server.with_user(server.user_id.id)
         method = payload.get("method")
         if method == "initialize":
-            return request.make_json_response(
-                {
-                    "jsonrpc": "2.0",
-                    "id": payload.get("id"),
-                    "result": {
-                        "protocolVersion": "2025-03-26",
-                        "capabilities": {"tools": {"listChanged": True}},
-                        "serverInfo": {"name": "odoo-mcp", "version": "0.1.0"},
-                    },
-                }
-            )
+            return request.make_json_response(server._initialize(payload))
 
         if method == "tools/list":
             return request.make_json_response(server._tools_list(payload))

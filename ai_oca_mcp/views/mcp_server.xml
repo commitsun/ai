@@ -50,6 +50,12 @@
                         <page string="Keys">
                             <field name="key_ids" />
                         </page>
+                        <page string="Instructions" name="instructions">
+                            <field
+                                name="instructions"
+                                placeholder="How and when the AI client should use the tools of this server..."
+                            />
+                        </page>
                     </notebook>
                 </sheet>
             </form>

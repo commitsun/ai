@@ -101,6 +101,28 @@ class TestMcp(HttpCase):
         self.assertIn("result", response)
         self.assertIn("capabilities", response["result"])
         self.assertIn("tools", response["result"]["capabilities"])
+        self.assertNotIn("instructions", response["result"])
+
+    def _initialize(self):
+        request = self.url_open(
+            f"/mcp/{self.server.key}",
+            data=json.dumps({"jsonrpc": "2.0", "id": "1", "method": "initialize"}),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.security_key}",
+            },
+        )
+        self.assertEqual(request.status_code, 200)
+        return json.loads(request.content.decode("utf-8"))["result"]
+
+    def test_initialize_instructions(self):
+        self.server.instructions = "  Use get_date to know today's date.\n"
+        result = self._initialize()
+        self.assertEqual(result["instructions"], "Use get_date to know today's date.")
+
+    def test_initialize_blank_instructions(self):
+        self.server.instructions = " \n "
+        self.assertNotIn("instructions", self._initialize())
 
     def test_list_tools(self):
         request = self.url_open(

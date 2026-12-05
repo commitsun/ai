@@ -56,6 +56,15 @@ Usage
   only shown once
 - Use the provided URL and the generated key to configure your AI client
 
+Instructions
+------------
+
+Write in the **Instructions** tab of the server how and when the client
+should use its tools. They are sent to the client in the answer to
+``initialize``, and most clients add them to the context of every
+conversation, so keep them short. Modules can extend
+``mcp.server._get_instructions()`` to add their own.
+
 Connecting from n8n
 -------------------
 
